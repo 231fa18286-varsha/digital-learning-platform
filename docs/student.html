@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-question { margin: 10px 0; }
+    .quiz-nav { margin-top: 15px; display:flex; gap:10px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1 id="pageTitle">🎓 Student Portal</h1>
+  <nav>
+    <a href="student.html" id="homeNav">Home</a>
+    <a href="#" onclick="logout()" id="logoutNav">Logout</a>
+  </nav>
+  <select id="lang" class="lang-select" onchange="setLang(this.value)">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="pa">ਪੰਜਾਬੀ</option>
+  </select>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2 id="welcomeMsg">Welcome, Student</h2>
+    <p id="choose">Choose a subject:</p>
+    <button class="btn" onclick="openSubject('Math')">Math</button>
+    <button class="btn" onclick="openSubject('Science')">Science</button>
+    <button class="btn" onclick="openSubject('Social')">Social</button>
+    <button class="btn" onclick="openSubject('Language')">Language</button>
+  </div>
+</div>
+
+<div class="container" id="subjectSection" style="display:none;">
+  <div class="card">
+    <h3 id="subjectTitle"></h3>
+    <button class="small" onclick="showResources()">📘 Resources</button>
+    <button class="small" onclick="showMaterial()">📂 Study Material</button>
+    <button class="small" onclick="startQuiz()">📝 Quiz</button>
+    <div id="subjectContent"></div>
+  </div>
+</div>
+
+<footer class="footer">© 2025 Digital Learning Platform Nabha</footer>
+
+<script>
+let currentSubject="";
+let currentQuestion=0;
+let answers={};
+let user=JSON.parse(localStorage.getItem("currentUser")||"null");
+
+if(user){ document.getElementById("welcomeMsg").innerText="Welcome, "+user.name; }
+else { window.location="login.html"; }
+
+function logout(){ localStorage.removeItem("currentUser"); window.location="login.html"; }
+
+function openSubject(subj){
+  currentSubject=subj;
+  document.getElementById("subjectSection").style.display="block";
+  document.getElementById("subjectTitle").innerText=subj;
+  document.getElementById("subjectContent").innerHTML="";
+}
+
+// Study Resources
+function showResources(){
+  let links={
+    Math:'<a href="https://youtu.be/l3XzepN03KQ" target="_blank">📺 Math Video</a>',
+    Science:'<a href="https://youtu.be/ekUbBot8tDA" target="_blank">📺 Science Video</a>',
+    Social:'<a href="https://youtu.be/8xc7UTiOBP0" target="_blank">📺 Social Science Video</a>',
+    Language:'<a href="https://youtu.be/ouMm0zKF3dQ" target="_blank">📺 Language Video</a>'
+  };
+  document.getElementById("subjectContent").innerHTML="<p>"+links[currentSubject]+"</p>";
+}
+
+// Study Materials
+function showMaterial(){
+  let links={
+    Math:'<a href="https://ncert.nic.in/textbook.php" target="_blank">📘 NCERT Math PDF</a>',
+    Science:'<a href="https://ncert.nic.in/textbook.php" target="_blank">📘 NCERT Science PDF</a>',
+    Social:'<a href="https://ncert.nic.in/textbook.php" target="_blank">📘 NCERT Social Science PDF</a>',
+    Language:'<a href="https://ncert.nic.in/textbook.php" target="_blank">📘 NCERT Language PDF</a>'
+  };
+  document.getElementById("subjectContent").innerHTML="<p>"+links[currentSubject]+"</p>";
+}
+
+// Quiz Data
+const quizzes={
+  Math:[
+    {q:"2+2=?",o:["3","4","5","6"],a:1},
+    {q:"Square root of 9?",o:["2","3","4","5"],a:1},
+    {q:"10-4=?",o:["5","6","7","8"],a:1},
+    {q:"5×5=?",o:["15","20","25","30"],a:2},
+    {q:"12÷4=?",o:["2","3","4","6"],a:1},
+    {q:"7+8=?",o:["14","15","16","17"],a:1},
+    {q:"50% of 100?",o:["25","50","75","100"],a:1},
+    {q:"1 km = ? m",o:["100","500","1000","1500"],a:2},
+    {q:"Area of square with side 4?",o:["12","14","16","20"],a:2},
+    {q:"100-25=?",o:["70","75","80","85"],a:1}
+  ],
+  Science:[
+    {q:"Water formula?",o:["H2O","CO2","O2","NaCl"],a:0},
+    {q:"Earth is a?",o:["Star","Planet","Moon","Comet"],a:1},
+    {q:"Sun rises in?",o:["North","South","East","West"],a:2},
+    {q:"Gas for breathing?",o:["CO2","O2","H2","N2"],a:1},
+    {q:"Humans have __ lungs?",o:["1","2","3","4"],a:1},
+    {q:"Boiling point of water?",o:["50°C","100°C","200°C","0°C"],a:1},
+    {q:"Largest planet?",o:["Earth","Mars","Jupiter","Venus"],a:2},
+    {q:"Smallest bone?",o:["Stapes","Femur","Humerus","Tibia"],a:0},
+    {q:"Which part pumps blood?",o:["Brain","Lungs","Heart","Kidney"],a:2},
+    {q:"Plant food by?",o:["Photosynthesis","Respiration","Digestion","Fermentation"],a:0}
+  ],
+  Social:[
+    {q:"Capital of India?",o:["Delhi","Mumbai","Kolkata","Chennai"],a:0},
+    {q:"Father of Nation?",o:["Nehru","Gandhi","Ambedkar","Bose"],a:1},
+    {q:"Taj Mahal in?",o:["Delhi","Agra","Jaipur","Lucknow"],a:1},
+    {q:"Currency of India?",o:["Dollar","Rupee","Yen","Pound"],a:1},
+    {q:"National Animal?",o:["Tiger","Lion","Elephant","Deer"],a:0},
+    {q:"National Bird?",o:["Crow","Parrot","Peacock","Sparrow"],a:2},
+    {q:"Independence year?",o:["1942","1947","1950","1960"],a:1},
+    {q:"How many states?",o:["26","28","29","30"],a:1},
+    {q:"Longest river?",o:["Yamuna","Ganga","Brahmaputra","Narmada"],a:1},
+    {q:"Largest state?",o:["UP","Maharashtra","Rajasthan","Bihar"],a:2}
+  ],
+  Language:[
+    {q:"Synonym of Happy?",o:["Sad","Glad","Angry","Cry"],a:1},
+    {q:"Opposite of Big?",o:["Large","Huge","Small","Tall"],a:2},
+    {q:"Plural of Child?",o:["Childs","Children","Childes","Kids"],a:1},
+    {q:"Past of Go?",o:["Goes","Gone","Went","Going"],a:2},
+    {q:"Verb in: She sings?",o:["She","sings","song","None"],a:1},
+    {q:"Antonym of Hot?",o:["Cold","Warm","Cool","Heat"],a:0},
+    {q:"Word for animal home?",o:["Habitat","House","Nest","Burrow"],a:0},
+    {q:"Opposite of Tall?",o:["Thin","Short","Fat","Huge"],a:1},
+    {q:"Rhyming word with Cat?",o:["Dog","Rat","Pen","Sun"],a:1},
+    {q:"Past of Eat?",o:["Eating","Eaten","Ate","Eat"],a:2}
+  ]
+};
+
+function startQuiz(){
+  answers={};
+  currentQuestion=0;
+  loadQuestion();
+}
+
+function loadQuestion(){
+  let q=quizzes[currentSubject][currentQuestion];
+  let html=`<div class='quiz-question'><b>Q${currentQuestion+1}: ${q.q}</b><br>`;
+  q.o.forEach((opt,i)=>{
+    let checked=(answers[currentQuestion]===i)?"checked":"";
+    html+=`<label><input type='radio' name='q${currentQuestion}' value='${i}' ${checked} onchange='saveAnswer(${i})'> ${opt}</label><br>`;
+  });
+  html+="</div>";
+  html+=`<div class='quiz-nav'>
+    <button onclick='prevQ()'>Previous</button>
+    <button onclick='nextQ()'>Next</button>
+    <button onclick='clearAns()'>Clear</button>
+    <button onclick='submitQuiz()'>Submit</button>
+  </div>`;
+  document.getElementById("subjectContent").innerHTML=html;
+}
+
+function saveAnswer(i){ answers[currentQuestion]=i; }
+function prevQ(){ if(currentQuestion>0){ currentQuestion--; loadQuestion(); } }
+function nextQ(){ if(currentQuestion<quizzes[currentSubject].length-1){ currentQuestion++; loadQuestion(); } }
+function clearAns(){ delete answers[currentQuestion]; loadQuestion(); }
+
+function submitQuiz(){
+  let score=0;
+  quizzes[currentSubject].forEach((q,i)=>{ if(answers[i]===q.a) score++; });
+  document.getElementById("subjectContent").innerHTML="<h3>✅ You scored "+score+"/10</h3>";
+  
+  let attempts=JSON.parse(localStorage.getItem("attempts")||"[]");
+  attempts.push({when:new Date().toLocaleString(),student:user.name,subject:currentSubject,score});
+  localStorage.setItem("attempts",JSON.stringify(attempts));
+}
+
+// Language support
+const translations={
+  en:{pageTitle:"🎓 Student Portal",homeNav:"Home",logoutNav:"Logout",choose:"Choose a subject:"},
+  hi:{pageTitle:"🎓 छात्र पोर्टल",homeNav:"होम",logoutNav:"लॉगआउट",choose:"विषय चुनें:"},
+  pa:{pageTitle:"🎓 ਵਿਦਿਆਰਥੀ ਪੋਰਟਲ",homeNav:"ਮੁੱਖ ਪੰਨਾ",logoutNav:"ਲੌਗਆਉਟ",choose:"ਵਿਸ਼ਾ ਚੁਣੋ:"}
+};
+function applyLang(){
+  let lang=localStorage.getItem("lang")||"en";
+  document.getElementById("lang").value=lang;
+  let t=translations[lang];
+  for(let key in t){ if(document.getElementById(key)) document.getElementById(key).innerText=t[key]; }
+}
+function setLang(l){ localStorage.setItem("lang",l); applyLang(); }
+window.onload=applyLang;
+</script>
+</body>
+</html>

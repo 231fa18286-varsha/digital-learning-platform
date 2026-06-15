@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DLP Nabha - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">🌐 Digital Learning Platform - Nabha</h1>
+  <nav>
+    <a href="login.html" id="loginBtn">Login</a>
+    <a href="register.html" id="registerBtn">Register</a>
+  </nav>
+  <select id="lang" class="lang-select" onchange="setLang(this.value)">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="pa">ਪੰਜਾਬੀ</option>
+  </select>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2 id="welcome">Welcome</h2>
+    <p id="intro">
+      This platform helps rural students in Nabha learn with resources in Hindi, Punjabi, and English.  
+      Explore study materials, watch videos, attempt quizzes, and track progress with the help of teachers and parents.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3 id="featuresTitle">🚀 Features</h3>
+    <ul id="featuresList">
+      <li>📘 Study materials for different subjects</li>
+      <li>🎥 Educational videos</li>
+      <li>📝 Interactive quizzes</li>
+      <li>👩‍🏫 Teacher dashboard</li>
+      <li>👨‍👩‍👧 Parent progress tracking</li>
+      <li>🌍 Multilingual support (Hindi, Punjabi, English)</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="footer">© 2025 Digital Learning Platform Nabha</footer>
+
+<script>
+const translations = {
+  en: { 
+    title:"🌐 Digital Learning Platform - Nabha", 
+    loginBtn:"Login", 
+    registerBtn:"Register", 
+    welcome:"Welcome", 
+    intro:"This platform helps rural students in Nabha learn with resources in Hindi, Punjabi, and English. Explore study materials, watch videos, attempt quizzes, and track progress with the help of teachers and parents.",
+    featuresTitle:"🚀 Features",
+    features:[
+      "📘 Study materials for different subjects",
+      "🎥 Educational videos",
+      "📝 Interactive quizzes",
+      "👩‍🏫 Teacher dashboard",
+      "👨‍👩‍👧 Parent progress tracking",
+      "🌍 Multilingual support (Hindi, Punjabi, English)"
+    ]
+  },
+  hi: { 
+    title:"🌐 डिजिटल लर्निंग प्लेटफ़ॉर्म - नाभा", 
+    loginBtn:"लॉगिन", 
+    registerBtn:"रजिस्टर", 
+    welcome:"स्वागत है", 
+    intro:"यह मंच नाभा के ग्रामीण छात्रों को हिंदी, पंजाबी और अंग्रेजी में संसाधनों से सीखने में मदद करता है। अध्ययन सामग्री देखें, वीडियो देखें, क्विज़ दें, और शिक्षकों व अभिभावकों की मदद से प्रगति को ट्रैक करें।",
+    featuresTitle:"🚀 विशेषताएँ",
+    features:[
+      "📘 विभिन्न विषयों के लिए अध्ययन सामग्री",
+      "🎥 शैक्षिक वीडियो",
+      "📝 इंटरएक्टिव क्विज़",
+      "👩‍🏫 शिक्षक डैशबोर्ड",
+      "👨‍👩‍👧 अभिभावक प्रगति ट्रैकिंग",
+      "🌍 बहुभाषी समर्थन (हिंदी, पंजाबी, अंग्रेजी)"
+    ]
+  },
+  pa: { 
+    title:"🌐 ਡਿਜਿਟਲ ਲਰਨਿੰਗ ਪਲੇਟਫਾਰਮ - ਨਾਭਾ", 
+    loginBtn:"ਲੌਗਿਨ", 
+    registerBtn:"ਰਜਿਸਟਰ", 
+    welcome:"ਸੁਆਗਤ ਹੈ", 
+    intro:"ਇਹ ਪਲੇਟਫਾਰਮ ਨਾਭਾ ਦੇ ਪੇਂਡੂ ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਹਿੰਦੀ, ਪੰਜਾਬੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸਰੋਤਾਂ ਨਾਲ ਸਿੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ। ਅਧਿਐਨ ਸਮੱਗਰੀ ਵੇਖੋ, ਵੀਡੀਓ ਵੇਖੋ, ਕਵਿਜ਼ ਦਿਓ, ਅਤੇ ਅਧਿਆਪਕਾਂ ਅਤੇ ਮਾਪਿਆਂ ਦੀ ਮਦਦ ਨਾਲ ਤਰੱਕੀ ਟ੍ਰੈਕ ਕਰੋ।",
+    featuresTitle:"🚀 ਖੂਬੀਆਂ",
+    features:[
+      "📘 ਵੱਖ-ਵੱਖ ਵਿਸ਼ਿਆਂ ਲਈ ਅਧਿਐਨ ਸਮੱਗਰੀ",
+      "🎥 ਸਿੱਖਿਆਤਮਕ ਵੀਡੀਓ",
+      "📝 ਇੰਟਰਐਕਟਿਵ ਕਵਿਜ਼",
+      "👩‍🏫 ਅਧਿਆਪਕ ਡੈਸ਼ਬੋਰਡ",
+      "👨‍👩‍👧 ਮਾਪਿਆਂ ਵੱਲੋਂ ਤਰੱਕੀ ਦੀ ਨਿਗਰਾਨੀ",
+      "🌍 ਬਹੁਭਾਸ਼ੀ ਸਹਾਇਤਾ (ਹਿੰਦੀ, ਪੰਜਾਬੀ, ਅੰਗਰੇਜ਼ੀ)"
+    ]
+  }
+};
+
+function applyLang(){
+  const lang=localStorage.getItem("lang")||"en";
+  document.getElementById("lang").value=lang;
+  const t=translations[lang];
+
+  document.getElementById("title").innerText=t.title;
+  document.getElementById("loginBtn").innerText=t.loginBtn;
+  document.getElementById("registerBtn").innerText=t.registerBtn;
+  document.getElementById("welcome").innerText=t.welcome;
+  document.getElementById("intro").innerText=t.intro;
+  document.getElementById("featuresTitle").innerText=t.featuresTitle;
+
+  // Update Features list
+  const ul=document.getElementById("featuresList");
+  ul.innerHTML="";
+  t.features.forEach(f=>{
+    const li=document.createElement("li");
+    li.innerText=f;
+    ul.appendChild(li);
+  });
+}
+
+function setLang(l){ localStorage.setItem("lang",l); applyLang(); }
+window.onload=applyLang;
+</script>
+</body>
+</html>

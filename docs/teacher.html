@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="pageTitle">👩‍🏫 Teacher Dashboard</h1>
+  <nav>
+    <a href="teacher.html" id="homeNav">Home</a>
+    <a href="#" onclick="logout()" id="logoutNav">Logout</a>
+  </nav>
+  <select id="lang" class="lang-select" onchange="setLang(this.value)">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="pa">ਪੰਜਾਬੀ</option>
+  </select>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2 id="welcomeMsg">Welcome, Teacher</h2>
+    <p id="viewMsg">Student Attempts:</p>
+    <div id="results"></div>
+  </div>
+</div>
+
+<footer class="footer">© 2025 Digital Learning Platform Nabha</footer>
+
+<script>
+let user=JSON.parse(localStorage.getItem("currentUser")||"null");
+if(user){ document.getElementById("welcomeMsg").innerText="Welcome, "+user.name; }
+else{ window.location="login.html"; }
+
+function logout(){ localStorage.removeItem("currentUser"); window.location="login.html"; }
+
+function loadAttempts(){
+  let attempts=JSON.parse(localStorage.getItem("attempts")||"[]");
+  let rows=attempts.map(a=>`<tr><td>${a.when}</td><td>${a.student}</td><td>${a.subject}</td><td>${a.score}</td></tr>`).join("");
+  if(!rows) rows="<tr><td colspan=4>No records yet</td></tr>";
+  document.getElementById("results").innerHTML="<table class='progress-table'><tr><th>When</th><th>Student</th><th>Subject</th><th>Score</th></tr>"+rows+"</table>";
+}
+window.onload=()=>{ applyLang(); loadAttempts(); };
+
+// Language
+const translations={
+  en:{pageTitle:"👩‍🏫 Teacher Dashboard",homeNav:"Home",logoutNav:"Logout",viewMsg:"Student Attempts:"},
+  hi:{pageTitle:"👩‍🏫 शिक्षक डैशबोर्ड",homeNav:"होम",logoutNav:"लॉगआउट",viewMsg:"छात्र प्रयास:"},
+  pa:{pageTitle:"👩‍🏫 ਅਧਿਆਪਕ ਡੈਸ਼ਬੋਰਡ",homeNav:"ਮੁੱਖ ਪੰਨਾ",logoutNav:"ਲੌਗਆਉਟ",viewMsg:"ਵਿਦਿਆਰਥੀ ਕੋਸ਼ਿਸ਼ਾਂ:"}
+};
+function applyLang(){
+  let lang=localStorage.getItem("lang")||"en";
+  document.getElementById("lang").value=lang;
+  let t=translations[lang];
+  for(let key in t){ if(document.getElementById(key)) document.getElementById(key).innerText=t[key]; }
+}
+function setLang(l){ localStorage.setItem("lang",l); applyLang(); }
+</script>
+</body>
+</html>

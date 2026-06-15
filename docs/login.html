@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - DLP Nabha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="pageTitle">🔐 Login</h1>
+  <nav>
+    <a href="index.html" id="homeNav">Home</a>
+    <a href="register.html" id="registerNav">Register</a>
+  </nav>
+  <select id="lang" class="lang-select" onchange="setLang(this.value)">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="pa">ਪੰਜਾਬੀ</option>
+  </select>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2 id="loginHeader">Login to your account</h2>
+    
+    <label id="usernameLbl">Username:</label>
+    <input type="text" id="username" class="input">
+
+    <label id="passwordLbl">Password:</label>
+    <input type="password" id="password" class="input">
+
+    <label id="roleLbl">Role:</label>
+    <select id="role" class="input">
+      <option value="student">Student</option>
+      <option value="parent">Parent</option>
+      <option value="teacher">Teacher</option>
+    </select>
+
+    <button class="btn" onclick="login()" id="loginBtnTxt">Login</button>
+    <p id="msg"></p>
+  </div>
+
+  <div class="card">
+    <h3 id="demoTitle">Demo Credentials</h3>
+    <ul>
+      <li><b>Student</b>: rahul.kumar / rahul123</li>
+      <li><b>Parent</b>: mrs.kumari / kumari123</li>
+      <li><b>Teacher</b>: mr.singh / singh123</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="footer">© 2025 Digital Learning Platform Nabha</footer>
+
+<script>
+// Demo users
+const demoUsers = [
+  {username:"rahul.kumar", password:"rahul123", role:"student", name:"Rahul Kumar"},
+  {username:"mrs.kumari", password:"kumari123", role:"parent", name:"Mrs. Kumari"},
+  {username:"mr.singh", password:"singh123", role:"teacher", name:"Mr. Singh"}
+];
+
+function login() {
+  let username = document.getElementById("username").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let role = document.getElementById("role").value;
+
+  let users = JSON.parse(localStorage.getItem("users") || "[]");
+  let allUsers = demoUsers.concat(users);
+
+  let user = allUsers.find(u => u.username === username && u.password === password && u.role === role);
+
+  if (!user) {
+    document.getElementById("msg").innerText = "❌ Invalid credentials.";
+    return;
+  }
+
+  localStorage.setItem("currentUser", JSON.stringify(user));
+
+  if (role === "student") window.location = "student.html";
+  else if (role === "parent") window.location = "parent.html";
+  else if (role === "teacher") window.location = "teacher.html";
+}
+
+// Language translations
+const translations = {
+  en:{pageTitle:"🔐 Login",homeNav:"Home",registerNav:"Register",loginHeader:"Login to your account",usernameLbl:"Username:",passwordLbl:"Password:",roleLbl:"Role:",loginBtnTxt:"Login",demoTitle:"Demo Credentials"},
+  hi:{pageTitle:"🔐 लॉगिन",homeNav:"होम",registerNav:"रजिस्टर",loginHeader:"अपने खाते में लॉगिन करें",usernameLbl:"उपयोगकर्ता नाम:",passwordLbl:"पासवर्ड:",roleLbl:"भूमिका:",loginBtnTxt:"लॉगिन",demoTitle:"डेमो क्रेडेंशियल्स"},
+  pa:{pageTitle:"🔐 ਲੌਗਿਨ",homeNav:"ਮੁੱਖ ਪੰਨਾ",registerNav:"ਰਜਿਸਟਰ",loginHeader:"ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਲੌਗਿਨ ਕਰੋ",usernameLbl:"ਯੂਜ਼ਰਨੇਮ:",passwordLbl:"ਪਾਸਵਰਡ:",roleLbl:"ਭੂਮਿਕਾ:",loginBtnTxt:"ਲੌਗਿਨ",demoTitle:"ਡੈਮੋ ਪ੍ਰਮਾਣ"}
+};
+
+function applyLang(){
+  let lang=localStorage.getItem("lang")||"en";
+  document.getElementById("lang").value=lang;
+  let t=translations[lang];
+  for(let key in t){ if(document.getElementById(key)) document.getElementById(key).innerText=t[key]; }
+}
+function setLang(l){ localStorage.setItem("lang",l); applyLang(); }
+window.onload=applyLang;
+</script>
+</body>
+</html>
